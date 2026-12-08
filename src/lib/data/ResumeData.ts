@@ -1,3 +1,5 @@
+import { siteConfig } from "$lib/config/site";
+
 export const resume = {
     name: "Kyle Hulvey",
     title: "Software Engineer",
@@ -7,7 +9,7 @@ export const resume = {
     phone: "(615) 796-0056",
     location: "Nashville, TN",
     summary:
-        "Full-stack engineer with 6+ years building data-intensive internal platforms and automation (TypeScript, Next.js, SQL Server, Azure) that replace manual workflows, from schema and pipelines to UI, CI/CD, and production support.",
+        "Full-stack software engineer with 6+ years of experience designing, building, and supporting production applications. I specialize in TypeScript, React, Next.js, and SQL Server. My work spans application architecture, data integration, workflow automation, automated testing, and CI/CD.",
     visibility: {
         summary: true,
         employments: true,
@@ -92,18 +94,17 @@ export const resume = {
             dates: "Feb 2020 – May 2022",
             summary: "",
             bullets: [
-                "Developed insurance-processing features in Guidewire (Gosu) and in-house Java EE/Spring/MySQL apps.",
-                "Reduced repeat support tickets by improving code quality and user-input validation.",
+                "Built insurance features in Guidewire (Gosu) and reduced repeat tickets through input validation in Java apps.",
             ],
         },
         {
-            title: "Software QA Engineer & Software Developer",
+            title: "Software Developer & Software QA Engineer",
             location: "EnableComp",
             dates: "May 2022 – Sep 2024",
             summary: "",
             bullets: [
-                "Stood up a Playwright/TypeScript regression suite for in-house claims applications, run in GitHub Actions CI/CD.",
-                "Developed features across internal claims applications (React, AngularJS, .NET, SQL Server) in agile sprints.",
+                "Moved from QA into software development, building features and fixing bugs in claims processing applications using React, AngularJS, .NET, and SQL Server.",
+                "Selected Playwright and built the platform’s first automated regression suite in TypeScript. Integrated it into GitHub Actions to test development and production environments.",
             ],
         },
         {
@@ -112,23 +113,23 @@ export const resume = {
             dates: "Sep 2024 – Present",
             summary: "",
             bullets: [
-                "Designed, built, and own **Fulcrum**, a full-stack TypeScript/Next.js/SQL Server platform on Azure used by four internal teams. Established Azure DevOps CI/CD, Entra ID RBAC, and shared UI standards that other engineers use to ship modules; review their code.",
-                "Built the company's first automated claims QA system ahead of a major client onboarding wave: a nightly rules engine across SQL Server and Oracle that auto-clears **84%** of flagged claims, equivalent to roughly **1,100 manual reviews per workweek**.",
-                "Built self-service modules that let Operations configure file feeds, generate client CSV reports on demand, and schedule client terminations **without routine IT tickets**.",
-                "Built a bulk file-generation module with job tracking and PGP-encrypted SFTP delivery to the claims processor using Azure Functions and Blob Storage.",
-                "Replaced legacy file monitoring with a SQL-backed overdue-transfer dashboard; built the configuration module a teammate used to migrate settings off legacy SSIS and Python jobs.",
-                "Supported client data integrations (Azure Data Factory, SSIS, SQL Server, Python); served as **sole developer for a month** of peak-season implementations and support, three months after joining.",
+                "Designed and built **Fulcrum** with Next.js, TypeScript, and SQL Server on Azure for **four teams**. Own technical direction, set UI standards, review code, and manage CI/CD.",
+                "Built the company’s first automated claims QA system to handle new client volume. Translated manual checks into a nightly SQL Server and Oracle rules engine that clears **about 84% of flagged claims**, equivalent to roughly **1,100 manual reviews per week**.",
+                "Built self-service tools so Operations can configure file feeds, generate CSV reports, and schedule client terminations **without routine IT tickets**.",
+                "Implemented Microsoft Entra ID authentication, role-based access, and a Content Security Policy. Added SQL audit logs that record who changed each configuration and when.",
+                "Built Fulcrum’s Azure DevOps pipeline and migrated it to GitHub Actions, configuring Azure permissions and deployment gates between staging and production.",
+                "Three months after joining, served as the **sole developer** handling client data integrations, production support, and daily escalations for a month during peak implementation season.",
             ],
         },
     ],
     skills: [
         {
             title: "Languages",
-            bullets: ["TypeScript/JavaScript", "SQL", "Python", "C#", "Rust"],
+            bullets: ["TypeScript", "JavaScript", "SQL", "Python", "C#", "Rust"],
         },
         {
             title: "Application Development",
-            bullets: ["Next.js", "React", "SvelteKit", "Node.js", ".NET", "REST APIs", "OAuth", "Prisma", "Tailwind CSS"],
+            bullets: ["React", "Next.js", "SvelteKit", "Node.js", ".NET", "REST APIs", "OAuth", "Prisma", "Tailwind CSS"],
         },
         {
             title: "Data & Integration",
@@ -138,28 +139,25 @@ export const resume = {
             title: "Cloud, DevOps & Testing",
             bullets: ["Azure Functions", "Azure DevOps", "GitHub Actions", "Playwright", "Vercel"],
         },
-        {
-            title: "AI-Assisted Development",
-            bullets: ["Claude", "GitHub Copilot", "Spec-driven agentic workflows"],
-        },
     ],
     projects: [
         {
             title: "WithList (Next.js, TypeScript, Prisma, PostgreSQL)",
+            url: siteConfig.links.withList,
             bullets: [
-                "Collaborative app for tracking, rating, and sharing experiences across personal and group lists, with tokenized invite links, optimistic UI updates, an activity feed, and unit, integration, and Playwright E2E tests.",
+                "Built an app for tracking and rating shared experiences with tokenized invitations and optimistic UI updates in React Query. Added unit, integration, and Playwright end-to-end tests.",
             ],
         },
         {
             title: "Markdown Editor (Tauri, Rust, SvelteKit)",
             bullets: [
-                "Scroll-synced live preview, custom CodeMirror extensions, and a GitHub Actions release and update pipeline.",
+                "Built a scroll-synced preview, custom CodeMirror extensions, and a GitHub Actions release pipeline.",
             ],
         },
         {
             title: "Google Calendar Automation (Apps Script)",
             bullets: [
-                "Automates 110+ yearly Calendar events from Sheets for a 100+ member organization, with conflict detection.",
+                "Automated scheduling and conflict checks for 110+ events a year for a group of 100+ members.",
             ],
         },
     ],

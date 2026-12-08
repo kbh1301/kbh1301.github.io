@@ -19,19 +19,22 @@
     <!-- Header -->
     <header class="text-center mb-[10px] pb-[10px] border-b border-[#aaa]">
         <h1 class="text-[22pt] font-bold m-0 mb-[4px] tracking-[0.5px] text-[#111]">{resume.name}</h1>
-        <div class="flex justify-center flex-wrap gap-y-[6px] gap-x-[18px] text-[10pt] text-[#333]">
+        <div class="flex justify-center flex-wrap gap-y-[6px] gap-x-[9px] text-[10pt] text-[#333]">
             {#if resume.email}<a href="mailto:{resume.email}" class="text-blue-600 underline hover:text-blue-800">{resume.email}</a>{/if}
             {#if resume.phone}
                 {#if resume.email}<span aria-hidden="true" class="text-[#777]">·</span>{/if}
                 <span>{resume.phone}</span>
             {/if}
-            <!-- {#if resume.location}<span>{resume.location}</span>{/if} -->
-            {#if resume.link2}
+            {#if resume.location}
                 {#if resume.email || resume.phone}<span aria-hidden="true" class="text-[#777]">·</span>{/if}
+                <span>{resume.location}</span>
+            {/if}
+            {#if resume.link2}
+                {#if resume.email || resume.phone || resume.location}<span aria-hidden="true" class="text-[#777]">·</span>{/if}
                 <a href={toExternalUrl(resume.link2)} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">{resume.link2}</a>
             {/if}
             {#if resume.link}
-                {#if resume.email || resume.phone || resume.link2}<span aria-hidden="true" class="text-[#777]">·</span>{/if}
+                {#if resume.email || resume.phone || resume.location || resume.link2}<span aria-hidden="true" class="text-[#777]">·</span>{/if}
                 <a href={toExternalUrl(resume.link)} target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">{resume.link}</a>
             {/if}
         </div>
@@ -122,6 +125,9 @@
                 <div class="mb-[4px] break-inside-avoid [page-break-inside:avoid]">
                     <div class="flex justify-between items-baseline gap-[12px]">
                         <span class="font-bold text-[10.5pt]">{project.title}</span>
+                        {#if project.url}
+                            <a href={project.url} class="text-blue-600 underline">{new URL(project.url).hostname}</a>
+                        {/if}
                     </div>
                     {#if project.bullets?.length > 0}
                         <ul class="list-disc m-0 mt-[2px] pl-[18px]">
