@@ -1,6 +1,6 @@
 <script lang="ts">
     import { activeSection } from '$lib/stores';
-    import { base } from '$app/paths';
+    import { asset, resolve } from '$app/paths';
     import { Button, SkillBox, ProjectBox } from '$components';
     import Icon from '$lib/icons';
     import { onMount, onDestroy } from 'svelte';
@@ -70,11 +70,11 @@
                 {resume.summary}
             </p>
             <div data-hero="actions" class="mt-7 flex flex-wrap gap-2 min-[21.875rem]:gap-3">
-                <Button href="{base}/#projects" size="lg" class="px-3 min-[21.875rem]:px-4 sm:px-6 font-semibold">
+                <Button href={resolve('#projects')} size="lg" class="px-3 min-[21.875rem]:px-4 sm:px-6 font-semibold">
                     View Projects
                     <ArrowDown size={17} aria-hidden="true" />
                 </Button>
-                <Button href="{base}/#contact" size="lg" variant="outline" class="px-3 min-[21.875rem]:px-4 sm:px-6 font-semibold">
+                <Button href={resolve('#contact')} size="lg" variant="outline" class="px-3 min-[21.875rem]:px-4 sm:px-6 font-semibold">
                     <Mail size={17} aria-hidden="true" />
                     Contact Me
                 </Button>
@@ -140,7 +140,7 @@
                 <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Experience &amp; Education</h2>
                 <p class="mt-2 text-muted-foreground">Selected highlights from my resume.</p>
             </div>
-            <Button href="{base}/generated-pdf/khulvey_resume.pdf" target="_blank" rel="noopener noreferrer"
+            <Button href={asset('generated-pdf/khulvey_resume.pdf')} target="_blank" rel="noopener noreferrer"
                 variant="outline" size="lg" class="min-h-11 h-auto max-w-full whitespace-normal px-5 py-2 font-semibold">
                 View Full Resume (PDF) <ArrowUpRight size={18} aria-hidden="true" />
             </Button>
@@ -227,7 +227,7 @@
 
 <!-- SEO -->
 <svelte:head>
-    <link rel="preload" href="{base}/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={asset('fonts/inter-latin.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
 	<title>Kyle Hulvey Portfolio - Full Stack Software Developer</title>
     <meta name="description" content={siteConfig.description} />
     <meta name="keywords" content={siteConfig.keywords} />

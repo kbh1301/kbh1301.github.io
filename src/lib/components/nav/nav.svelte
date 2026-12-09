@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { base } from '$app/paths';
+    import { asset } from '$app/paths';
     import { Button, LightSwitch } from "$components";
     import MainNav from './main-nav.svelte';
     import MobileNav from './mobile-nav.svelte';
@@ -12,7 +12,7 @@
         <div class="flex flex-1 items-center justify-end">
             <nav class="flex items-center gap-3 max-xs:gap-[4px] md:ml-8">
                 <Button
-                    href="{base}/generated-pdf/khulvey_resume.pdf"
+                    href={asset('generated-pdf/khulvey_resume.pdf')}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="secondary"

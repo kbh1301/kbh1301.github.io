@@ -1,12 +1,12 @@
 <script lang="ts">
-    import { base } from '$app/paths';
+    import { resolve } from '$app/paths';
 	import { activeSection } from "$lib/stores";
 	import { siteConfig } from "$lib/config/site";
 	import { cn } from "$lib/utils";
 </script>
 
 <div class="hidden md:flex w-full justify-between">
-	<a href="{base}/" class="flex items-center space-x-2">
+	<a href={resolve('')} class="flex items-center space-x-2">
 		<span class="hidden text-xl font-bold tracking-tight sm:inline-block">
 			{siteConfig.name}
 		</span>

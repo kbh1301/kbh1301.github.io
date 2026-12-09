@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { base } from '$app/paths';
+    import { resolve } from '$app/paths';
     import { Button } from "$components";
     import Icon from '$lib/icons';
     import ArrowUp from 'lucide-svelte/icons/arrow-up';
@@ -21,7 +21,7 @@
         <span class="sr-only">GitHub</span>
     </Button>
     {#if scrollY > 480}
-        <Button variant="ghost" size="icon" class="size-11 max-[21.875rem]:size-8 [&>svg]:size-5" href="{base}/#intro" aria-label="Scroll to top">
+        <Button variant="ghost" size="icon" class="size-11 max-[21.875rem]:size-8 [&>svg]:size-5" href={resolve('#intro')} aria-label="Scroll to top">
             <ArrowUp />
         </Button>
     {/if}

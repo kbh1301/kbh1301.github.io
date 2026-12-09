@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { base } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { siteConfig } from '$lib/config/site';
 	import Icon from '$lib/icons';
 
@@ -41,7 +41,7 @@
 					{/each}
 					<li>
 						<a
-							href="{base}/generated-pdf/khulvey_resume.pdf"
+							href={asset('generated-pdf/khulvey_resume.pdf')}
 							target="_blank"
 							rel="noopener noreferrer"
 							class="inline-flex w-fit items-center text-foreground transition-colors hover:text-primary-emphasis focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
@@ -124,14 +124,14 @@
 			</p>
 			<p class="text-xs text-muted-foreground">
 				<a
-					href="{base}/#contact"
+					href={resolve('#contact')}
 					class="text-primary-emphasis transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
 				>
 					Contact
 				</a>
 				&nbsp;&middot;&nbsp;
 				<a
-					href="{base}/#intro"
+					href={resolve('#intro')}
 					class="text-primary-emphasis transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
 				>
 					Back to top
