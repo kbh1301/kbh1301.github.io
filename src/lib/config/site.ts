@@ -1,5 +1,5 @@
 // TODO: Update siteConfig
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 
 // Bump this whenever avi.jpg (in /static) changes so search engines and
 // social platforms re-fetch the image instead of serving a stale cached copy.
@@ -23,27 +23,27 @@ export const siteConfig = {
     routes: [
         {
             title: "Intro",
-            href: `${base}/#intro`,
+            href: resolve('#intro'),
             external: false
         },
         {
             title: "Projects",
-            href: `${base}/#projects`,
+            href: resolve('#projects'),
             external: false
         },
         {
             title: "About",
-            href: `${base}/#about`,
+            href: resolve('#about'),
             external: false
         },
         {
             title: "Experience",
-            href: `${base}/#experience`,
+            href: resolve('#experience'),
             external: false
         },
         {
             title: "Contact",
-            href: `${base}/#contact`,
+            href: resolve('#contact'),
             external: false
         },
     ],

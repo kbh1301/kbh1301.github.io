@@ -1,6 +1,6 @@
 services:
   generate-pdf:
-    image: mcr.microsoft.com/playwright:v1.52.0-noble
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
     user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     volumes:
       - .:/work
