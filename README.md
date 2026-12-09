@@ -28,4 +28,4 @@ Playwright uses its default browser binaries unless you set `QA_CHROMIUM` and/or
 
 ## Publishing the résumé
 
-`pnpm build` includes the HTML previews used during development and PDF generation. Both deployment paths run `pnpm prepare:pages` before publishing to check that the PDF exists and remove the two preview pages from `build/`. GitHub Actions generates a fresh PDF before this step. Run `pnpm generate:pdf` before a manual build if the résumé has changed.
+Pushes to `main` trigger the GitHub Pages deployment workflow. `pnpm build` includes the HTML previews used during development and PDF generation. The workflow generates a fresh PDF, then runs `pnpm prepare:pages` to check that the PDF exists and remove the two preview pages from `build/` before uploading it. To regenerate the PDF locally, run `pnpm generate:pdf`.
