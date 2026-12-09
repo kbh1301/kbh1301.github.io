@@ -3,18 +3,18 @@ import { tv, type VariantProps } from "tailwind-variants";
 import type { Button as ButtonPrimitive } from "bits-ui";
 
 const buttonVariants = tv({
-	base: "inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 gap-2 active:scale-95",
+	base: "inline-flex items-center justify-center rounded-md text-sm font-medium whitespace-nowrap ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 gap-2 motion-safe:active:scale-95",
 	variants: {
 		variant: {
-			default: "bg-primary text-primary-foreground hover:bg-primary/90",
-			destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-			outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
-			secondary: "bg-secondary text-secondary-foreground hover:bg-primary/80",
+			default: "motion-button bg-primary text-white hover:bg-primary/[.96]",
+			destructive: "motion-button bg-destructive text-destructive-foreground hover:bg-destructive/90",
+			outline: "motion-button border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+			secondary: "motion-button bg-secondary text-white hover:bg-primary/[.96]",
 			ghost: "hover:bg-accent hover:text-accent-foreground",
-			link: "text-primary underline-offset-4 hover:underline",
+			link: "text-primary-emphasis underline-offset-4 hover:underline",
 
-            secondary_plus: "bg-secondary text-secondary-foreground hover:bg-primary/80 text-lg font-semibold kh-shadow-1 py-7",
-            icon_secondary: "text-secondary hover:text-primary/80"
+            secondary_plus: "motion-button bg-secondary text-white hover:bg-primary/[.96] text-lg font-semibold kh-shadow-1 py-7",
+            icon_secondary: "text-primary hover:text-primary-emphasis dark:text-secondary"
 		},
 		size: {
 			default: "h-10 px-4 py-2",

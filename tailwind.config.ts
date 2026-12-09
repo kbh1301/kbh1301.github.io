@@ -6,6 +6,15 @@ const config: Config = {
 	content: ["./src/**/*.{html,js,svelte,ts}"],
 	safelist: ["dark"],
 	theme: {
+        // Match the original breakpoints at 16px and reflow sooner with larger default text.
+        screens: {
+            xs: "20rem",
+            sm: "40rem",
+            md: "48rem",
+            lg: "64rem",
+            xl: "80rem",
+            "2xl": "96rem"
+        },
 		container: {
 			center: true,
 			padding: "2rem",

@@ -21,9 +21,6 @@ const config = {
                 return 'fail';
             }
         },
-        paths: {
-            base: process.env.NODE_ENV === 'production' ? '/kbh1301.github.io' : '',
-        },
         alias: {
 			$root: 'src',
             $lib: "./src/lib",

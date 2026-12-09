@@ -1,8 +1,3 @@
-/**
- * Icons library:
- *      https://icon-sets.iconify.design/
- */
-
 import { siteConfig } from "$lib/config/site";
 import withlist1 from '$lib/assets/withlist-mrkt-mb-1.png';
 import withlist2 from '$lib/assets/withlist-mrkt-dt-1.png';
@@ -15,20 +10,36 @@ import bbcalc2 from '$lib/assets/bbcalc2.jpg';
 import gcalautomation1 from "$lib/assets/gcalautomation1.jpg";
 import gcalautomation2 from "$lib/assets/gcalautomation2.jpg";
 
+import withlistPreview from '$lib/assets/withlist-preview.webp';
+import markdownPreview from '$lib/assets/markdown-preview.webp';
+import calendarPreview from '$lib/assets/calendar-preview.webp';
+import barbellPreview from '$lib/assets/barbell-preview.webp';
+
+import withlist2Preview from '$lib/assets/withlist-2-preview.webp';
+import withlist3Preview from '$lib/assets/withlist-3-preview.webp';
+import markdown1Preview from '$lib/assets/markdown-1-preview.webp';
+import markdown3Preview from '$lib/assets/markdown-3-preview.webp';
+import calendar2Preview from '$lib/assets/calendar-2-preview.webp';
+import barbell2Preview from '$lib/assets/barbell-2-preview.webp';
+
 export const projects = [
     {
         title: "WithList",
-        icon: "raphael:iphone",
-        image_main: withlist1,
-        images: [withlist2, withlist3],
-        overview: "Collaborative full-stack app for tracking, rating, and sharing experiences across personal and group lists.",
+        featured: true,
+        preview: withlistPreview,
+        images: [
+            { src: withlist1, preview: withlistPreview, width: 1920, height: 1280 },
+            { src: withlist2, preview: withlist2Preview, width: 1920, height: 1280 },
+            { src: withlist3, preview: withlist3Preview, width: 1920, height: 1280 },
+        ],
+        overview: "Track and rate shared experiences with friends, or keep a personal list of things to try.",
         features: [
-            "Create shared groups and invite members with tokenized invite links",
-            "Manage list items with status, ratings, comments, and tags",
-            "Use optimistic UI updates with React Query cache invalidation",
-            "Track activity feed events with dismiss, undo, and completion flows",
-            "Persist per-user sort and filter preferences across sessions",
-            "Run full test coverage with unit, integration, and Playwright E2E",
+            "Invite friends to shared lists with a unique link",
+            "Rate, tag, and comment on items as a group",
+            "See changes immediately while React Query syncs in the background",
+            "Track activity and undo dismissals",
+            "Save sort and filter preferences between visits",
+            "Test key flows with unit, integration, and Playwright tests",
         ],
         skills: [
             "Next.js",
@@ -48,17 +59,19 @@ export const projects = [
     },
     {
         title: "Markdown Editor",
-        icon: "fa6-brands:markdown",
-        image_main: mdeditor1,
-        images: [mdeditor2, mdeditor3],
-        overview: "Native desktop application for quickly viewing and editing markdown files.",
+        preview: markdownPreview,
+        images: [
+            { src: mdeditor1, preview: markdown1Preview, width: 1282, height: 962 },
+            { src: mdeditor2, preview: markdownPreview, width: 1282, height: 962 },
+            { src: mdeditor3, preview: markdown3Preview, width: 1282, height: 962 },
+        ],
+        overview: "A desktop Markdown editor with a live preview that scrolls in sync as you write.",
         features: [
-            "Fast application launch directly from .md files",
-            "Easy to reach Edit toggle",
-            "Instantly viewable changes in preview pane with scroll sync",
-            "Simple, clean interface with optional editor toolbar",
-            "Sortable editor lines via draggable line numbers",
-            "Deploys and checks for updates via custom Github Actions pipeline",
+            "Open Markdown files directly from the desktop",
+            "See edits in a live preview that follows your scroll position",
+            "Drag line numbers to reorder text",
+            "Show or hide the editing toolbar",
+            "Build and distribute updates with GitHub Actions",
         ],
         skills: [
             "Tauri",
@@ -66,22 +79,23 @@ export const projects = [
             "SvelteKit",
             "TypeScript",
             "Tailwind CSS",
-            "Github Actions",
+            "GitHub Actions",
         ],
         repo: siteConfig.links.repo1
     },
     {
         title: "Google Calendar Automation",
-        icon: "ph:calendar-dots-fill",
-        image_main: gcalautomation1,
-        images: [gcalautomation2],
-        overview: "Automated Google Calendar event creation and editing for a 100+ member local board game organization.",
+        preview: calendarPreview,
+        images: [
+            { src: gcalautomation1, preview: calendarPreview, width: 1362, height: 852 },
+            { src: gcalautomation2, preview: calendar2Preview, width: 1918, height: 821 },
+        ],
+        overview: "Schedules over 110 events a year from Google Sheets and flags conflicts for a local board game group.",
         features: [
-            "Automated event generation and editing in Google Calendar via Google Sheets data for 110+ yearly events",
-            "Streamlined, user-friendly schedule customization via Google Sheets tabs for event locations, hosts, descriptions, etc.",
-            "User-friendly month/year updating interface",
-            "Conflict detection for overlapping events",
-            "Google Calendar API integration for seamless Calendar updates and sharing",
+            "Set the month and year in Google Sheets",
+            "Configure hosts, locations, and descriptions in separate tabs",
+            "Flag scheduling conflicts between events",
+            "Create and update events through the Google Calendar API",
         ],
         skills: [
             "JavaScript",
@@ -92,16 +106,17 @@ export const projects = [
     },
     {
         title: "Barbell Calculator",
-        icon: "tabler:barbell-filled",
-        image_main: bbcalc1,
-        images: [bbcalc2],
-        overview: "Based on user input, this application will calculate and display the olympic plates needed for each side of a specific barbell weight setup.",
+        preview: barbellPreview,
+        images: [
+            { src: bbcalc1, preview: barbellPreview, width: 1087, height: 752 },
+            { src: bbcalc2, preview: barbell2Preview, width: 1086, height: 752 },
+        ],
+        overview: "Enter a target weight in pounds or kilograms to see which plates to load on each side of the bar.",
         features: [
-            "Plate visualization",
-            "'Per side' plate details",
-            "Toggle button for pounds or kilograms",
-            "Rounds user input down to the nearest available plate size",
-            "Input validation features",
+            "See a diagram of the loaded bar and a plate list for each side",
+            "Switch between pounds and kilograms",
+            "Round down to the nearest weight the available plates can make",
+            "Check input before calculating the load",
         ],
         skills: [
             "HTML",
@@ -111,3 +126,5 @@ export const projects = [
         repo: siteConfig.links.repo2
     }
 ];
+
+export type Project = (typeof projects)[number];

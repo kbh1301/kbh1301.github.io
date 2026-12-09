@@ -4,7 +4,8 @@
 
 @font-face {
     font-family: 'Inter';
-    src: url('/fonts/Inter-VariableFont_slnt,wght.ttf');
+    src: url('/fonts/inter-latin.woff2') format('woff2');
+    font-display: swap;
 }
 
 @layer base {
@@ -65,8 +66,19 @@
         @apply border-border;
     }
 
+    :focus-visible {
+        @apply outline-2 outline-offset-4 outline-ring;
+        outline-style: solid;
+    }
+
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .text-primary-emphasis {
+        @apply text-[hsl(209_100%_35%)] dark:text-primary;
     }
 }
 

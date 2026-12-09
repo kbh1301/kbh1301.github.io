@@ -1,61 +1,28 @@
 <script lang="ts">
     import { base } from '$app/paths';
-    import { Sheet, Button } from "$components";
-    import Icon from '@iconify/svelte';
-	import { siteConfig } from "$lib/config/site";
-    import { page } from "$app/stores";
-    import { cn } from "$lib/utils";
+    import { Button } from "$components";
+    import Icon from '$lib/icons';
+    import ArrowUp from 'lucide-svelte/icons/arrow-up';
+    import { siteConfig } from "$lib/config/site";
 
-    $: currentHash = `${base}/${$page.state.hash}`;
-	let open = false;
+    let scrollY = 0;
 </script>
 
-<div class="flex md:hidden">
-    <Button variant="icon_secondary" size="icon" href={siteConfig.links.linkedin} title="LinkedIn" target="_blank" rel="noopener noreferrer">
+<svelte:window bind:scrollY />
+
+<div class="-ml-2 flex gap-1 max-xs:ml-0 max-xs:gap-0 max-xs:[&>a]:size-[44px] max-xs:[&_svg]:size-[28px] md:hidden">
+    <Button variant="icon_secondary" size="icon" class="size-11 [&>svg]:size-6" href={siteConfig.links.linkedin} title="LinkedIn" target="_blank" rel="noopener noreferrer">
         <Icon icon="mdi:linkedin" />
         <span class="sr-only">LinkedIn</span>
     </Button>
 
-    <Button variant="icon_secondary" size="icon" href={siteConfig.links.github} title="GitHub" target="_blank" rel="noopener noreferrer">
+    <Button variant="icon_secondary" size="icon" class="size-11 [&>svg]:size-6" href={siteConfig.links.github} title="GitHub" target="_blank" rel="noopener noreferrer">
         <Icon icon="mdi:github" />
         <span class="sr-only">GitHub</span>
     </Button>
+    {#if scrollY > 480}
+        <Button variant="ghost" size="icon" class="size-11 max-[21.875rem]:size-8 [&>svg]:size-5" href="{base}/#intro" aria-label="Scroll to top">
+            <ArrowUp />
+        </Button>
+    {/if}
 </div>
-
-
-<!-- <Sheet.Root bind:open>
-	<Sheet.Trigger asChild let:builder>
-		<Button
-			builders={[builder]}
-			variant="ghost"
-			class="mr-2 px-0 text-base hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden"
-		>
-            <Icon icon="mingcute:menu-fill" class="h-5 w-5" />
-			<span class="sr-only">Toggle Menu</span>
-		</Button>
-	</Sheet.Trigger>
-	<Sheet.Content side="left" class="pr-0">
-		<a href="{base}/" class="flex items-center" on:click={() => (open = false)}>
-			<span class="font-bold">{siteConfig.name}</span>
-		</a>
-		<div class="my-4 h-[calc(100vh-8rem)] pb-10 pl-6 overflow-auto">
-			<div class="flex flex-col space-y-3">
-				{#each siteConfig.routes as navItem, index (navItem + index.toString())}
-					{#if navItem.href}
-						<a
-                            href={navItem.href}
-                            on:click={() => (open = false)}
-                            class={cn(
-                                "py-1 transition-colors hover:text-primary",
-                                currentHash === navItem.href
-                                    ? "text-primary"
-                                    : "text-foreground"
-                            )}>
-							{navItem.title}
-						</a>
-					{/if}
-				{/each}
-			</div>
-		</div>
-	</Sheet.Content>
-</Sheet.Root> -->

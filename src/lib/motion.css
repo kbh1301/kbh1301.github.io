@@ -1,0 +1,135 @@
+.hero-portrait {
+    filter: grayscale(1);
+}
+
+.hero-contour {
+    transform-origin: center;
+    transform: rotate(33deg);
+}
+
+.motion-button {
+    transition-property: color, background-color, border-color, opacity, box-shadow, transform, translate, filter;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+}
+
+@media (hover: hover) {
+    .motion-button:hover:not(:disabled, [aria-disabled='true']) {
+        filter: drop-shadow(0 3px 5px hsl(var(--primary) / 0.23));
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal='pending'] {
+        opacity: 0;
+    }
+
+    /* Start the hero on first paint, before hydration can flash the finished state. */
+    [data-hero] {
+        --reveal-duration: 720ms;
+        --reveal-offset: 26px;
+    }
+
+    [data-hero='role'] { --reveal-delay: 120ms; }
+    [data-hero='bio'] { --reveal-delay: 240ms; }
+    [data-hero='actions'] { --reveal-delay: 360ms; }
+    [data-hero='portrait'] {
+        --reveal-delay: 150ms;
+        --reveal-duration: 900ms;
+        --reveal-scale: 0.93;
+    }
+
+    [data-hero],
+    [data-reveal='entering'] {
+        animation: section-reveal var(--reveal-duration) cubic-bezier(0.22, 0.8, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+    }
+
+    @media (max-width: 767px) {
+        [data-reveal='entering'] {
+            animation-delay: var(--reveal-mobile-delay);
+        }
+    }
+
+    /* Let the introduction lead when the project grid peeks above the fold. */
+    #projects {
+        animation: project-preview 600ms ease-out 420ms backwards;
+    }
+
+    #projects:is(:target, :focus-within) {
+        opacity: 1 !important;
+    }
+
+    /* Keep the hero timeline running so blur cannot restart the entrance. */
+    [data-hero]:focus-within {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
+    }
+
+    [data-reveal]:focus-within {
+        animation: none;
+        opacity: 1;
+    }
+
+    .hero-blob {
+        animation: hero-drift 6s ease-in-out infinite alternate;
+    }
+
+    .hero-contour {
+        animation: contour-drift 5s ease-in-out infinite alternate;
+    }
+
+    @media (hover: hover) {
+        .motion-button:hover:not(:active, :disabled, [aria-disabled='true']) {
+            translate: 0 -2px;
+        }
+    }
+}
+
+@keyframes project-preview {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes section-reveal {
+    from {
+        opacity: 0;
+        translate: 0 var(--reveal-offset);
+        scale: var(--reveal-scale, 1);
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+@keyframes hero-drift {
+    from { transform: rotate(-18deg) scale(0.98, 1.02); }
+    to { transform: rotate(20deg) scale(1.03, 0.97); }
+}
+
+@keyframes contour-drift {
+    from { transform: rotate(64deg); }
+    to { transform: rotate(-8deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0s !important;
+        animation-delay: 0s !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print, (scripting: none) {
+    #projects,
+    [data-hero],
+    [data-reveal] {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+}

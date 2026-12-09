@@ -15,7 +15,9 @@ export const siteConfig = {
     authorLinkedIn: "https://www.linkedin.com/in/kylehulvey/",
     authorGitHub: "https://github.com/kbh1301",
     url: SITE_URL,
-    ogImage: `${SITE_URL}/avi.jpg?v=${AVI_VERSION}`,
+    portraitUrl: `${SITE_URL}/avi.jpg?v=${AVI_VERSION}`,
+    ogImage: `${SITE_URL}/social-card.png`,
+    ogImageAlt: "Kyle Hulvey, Full Stack Software Developer — kyle-hulvey.dev",
     description:
         `Kyle Hulvey Portfolio - Full Stack Software Developer specializing in TypeScript, React, and Next.js. Explore projects, skills, and experience in web development, automation, and modern software engineering.`,
     routes: [
@@ -32,6 +34,11 @@ export const siteConfig = {
         {
             title: "About",
             href: `${base}/#about`,
+            external: false
+        },
+        {
+            title: "Experience",
+            href: `${base}/#experience`,
             external: false
         },
         {

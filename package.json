@@ -8,8 +8,10 @@
 		"generate:pdf": "pnpm build && HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm generate-pdf",
 		"shadcn:add": "pnpm exec shadcn-svelte@0.14 add",
 		"build": "vite build",
-		"deploy": "pnpm build && pnpm exec gh-pages -d build -t true",
+		"prepare:pages": "node build-scripts/prepare-pages.js",
+		"deploy": "pnpm build && pnpm prepare:pages && pnpm exec gh-pages -d build -t true",
 		"preview": "vite preview",
+		"qa:visual": "node scripts/visual/run.mjs",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},

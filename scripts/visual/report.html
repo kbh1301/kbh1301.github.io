@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio visual review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,3vw,48px);max-width:1800px;background:#f3f6fa;color:#16243b;font:15px/1.5 system-ui,sans-serif}
+header,.controls,nav,.chapters{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font-size:clamp(24px,3vw,40px);letter-spacing:-.04em;margin:0}
+h2{font-size:20px;margin:28px 0 12px}h3{font-size:15px;margin:14px 0}
+button,select{font:inherit;color:inherit;border:1px solid #cbd5e1;background:white;border-radius:9px;min-height:42px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#065dbd}button[aria-pressed=true]{background:#094c9c;color:white;border-color:transparent}
+nav{gap:6px;margin:22px 0;border-bottom:1px solid #ced8e5;padding-bottom:16px}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+.controls{align-items:end;margin-bottom:18px}
+#summary,.pass{color:#096545;font-weight:650}.fail,#summary.fail{color:#ad2925;font-weight:650}
+p{color:#465875}.grid{display:flex;align-items:start;justify-content:center;gap:16px}
+figure{margin:0;min-width:0;flex:1}figcaption{font-weight:650;padding:0 0 10px}
+img,video{display:block;width:100%;border-radius:10px;box-shadow:0 3px 18px #23344e14}
+video{max-height:70vh;background:#101828}a{color:#0956a6}
+.scroll{overflow:auto;margin:12px 0;border-radius:10px;background:white;border:1px solid #dbe3ef}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:9px 14px;border-bottom:1px solid #e8edf5;overflow-wrap:anywhere}th{font-size:13px;white-space:nowrap}
+.swatch{display:inline-block;width:15px;height:15px;border-radius:4px;border:1px solid #0002;vertical-align:middle;margin-right:6px}
+.chapters{gap:6px;margin:12px 0}.chapters button{font-size:13px;min-height:36px}
+summary{font-weight:600;cursor:pointer;padding:12px 0}pre{white-space:pre-wrap;word-break:break-word}
+[hidden]{display:none!important}
+@media(max-width:730px){.grid{display:grid;grid-template-columns:1fr}figure{margin:auto}th,td{padding:8px}}
+</style>
+<header><h1>Portfolio visual review</h1><span id="summary"></span></header>
+<nav aria-label="Review mode"><button aria-pressed="true">Compare</button><button>Motion</button><button>Measurements</button><button>Checks</button></nav>
+<div class="controls">
+<label>Browser<select id="engine"></select></label>
+<label>Viewport<select id="size"></select></label>
+<label>Theme<select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label>Capture<select id="shot"></select></label>
+</div>
+<div id="notes"></div><main></main>
+<script>
+const data = /*RESULTS*/;
+const $ = s => document.querySelector(s);
+const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const engines = [...new Set(data.rows.map(r=>r.engine))];
+const labels = {original:'Original', first:'First pass', revised:'Revised'};
+const all = [...data.rows, ...data.recordings];
+const failed = all.flatMap(r=>r.checks.filter(c=>!c.pass).map(c=>[r.id || 'Motion '+r.width+' '+r.theme,c.name,c.detail]));
+const count = all.reduce((n,r)=>n+r.checks.length,0);
+$('#summary').textContent = (count-failed.length)+' / '+count+' checks passed';
+$('#summary').classList.toggle('fail',!!failed.length);
+$('#notes').innerHTML = data.notes.map(n=>'<p>'+escape(n)+'</p>').join('');
+const main = $('main');
+let mode = 'Compare';
+function options(id, items, fallback) {
+    const select = $(id), old = select.value;
+    select.replaceChildren(...items.map(([value,label])=>new Option(label,value)));
+    select.value = items.some(([v])=>v===old) ? old : fallback;
+}
+function table(headers, rows) {
+    return '<div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+escape(h)+'</th>').join('')+
+        '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function checks(row) {
+    return table(['Check','Result','Observation'],row.checks.map(c=>[escape(c.name),c.pass?'<span class="pass">Pass</span>':'<span class="fail">Fail</span>',escape(c.detail)]));
+}
+function render() {
+    const motion = mode==='Motion';
+    $('#engine').parentElement.hidden = motion;
+    $('#shot').parentElement.hidden = mode!=='Compare';
+    const rows = motion ? data.recordings : data.rows.filter(r=>r.engine===$('#engine').value);
+    options('#size',rows.filter(r=>r.theme==='light').map(r=>[String(r.width),r.width+' × '+r.height]),'1440');
+    const row = rows.find(r=>r.width===Number($('#size').value) && r.theme===$('#theme').value);
+    if (!row) { main.textContent='No captures for this selection.'; return; }
+    if (motion) {
+        if (!row.video) { main.innerHTML=checks(row);return; }
+        const file = name => row.folder+'/'+name;
+        main.innerHTML = '<p>Chromium recording · Select a chapter to jump to it. Open a filmstrip to inspect the original frames.</p>'+
+            '<video controls muted playsinline preload="metadata" src="'+file(row.video)+'"></video><div class="chapters"></div>'+
+            row.strips.map(s=>'<h2>'+escape(s.name)+'</h2><a href="'+file(s.file)+'"><img src="'+file(s.file)+'" alt="'+escape(s.name)+' filmstrip"></a>').join('')+
+            '<h2>Motion checks</h2>'+checks(row)+'<details><summary>Animation event log (milliseconds)</summary><pre>'+escape(JSON.stringify(row.events,null,2))+'</pre></details>';
+        for (const chapter of row.chapters) {
+            const button=document.createElement('button');
+            button.textContent=(chapter.atMs/1000).toFixed(1)+'s · '+chapter.name;
+            button.onclick=()=>{ $('video').currentTime=chapter.atMs/1000; $('video').play(); };
+            $('.chapters').append(button);
+        }
+        return;
+    }
+    const versions = Object.entries(data.baselines).map(([k,v])=>[k,v.find(r=>r.id===row.id)]).filter(([,v])=>v);
+    versions.push(['revised',row]);
+    if (mode==='Compare') {
+        const names=Object.keys(row.shots);
+        options('#shot',names.map(n=>[n,n==='Page'?'Full page':n==='Resume'?'Experience':n]),names[0]);
+        main.innerHTML='<p>Settled views with reduced motion. Select a screenshot to open it at full resolution.</p><div class="grid">'+
+            versions.map(([key,v])=>{
+                const shot=v.shots[$('#shot').value], file=key+'/'+shot;
+                return '<figure style="max-width:'+row.width+'px"><figcaption>'+labels[key]+'</figcaption>'+
+                    (shot?'<a href="'+file+'"><img src="'+file+'" alt="'+labels[key]+' screenshot"></a>':'Capture unavailable')+'</figure>';
+            }).join('')+'</div>';
+    } else if (mode==='Measurements') {
+        const columns=versions.map(([key])=>labels[key]);
+        main.innerHTML='<h2>Visible spacing in CSS pixels</h2>'+table(['Content edges',...columns],Object.keys(row.gaps||{}).map(k=>[escape(k),...versions.map(([,v])=>v.gaps?.[k]??'—')]))+
+            '<h2>Theme colors in HSL</h2>'+table(['Token',...columns],Object.keys(row.palette||{}).map(k=>[escape(k),...versions.map(([,v])=>{
+                const color=v.palette?.[k];
+                return color && /^[0-9. %]+$/.test(color)?'<span class="swatch" style="background:hsl('+color+')"></span>'+color:'—';
+            })]));
+    } else {
+        main.innerHTML=(failed.length?'<h2>Failures across all runs</h2>'+table(['Run','Check','Detail'],failed.map(r=>r.map(escape))):'')+
+            '<h2>Selected viewport</h2>'+checks(row)+'<h2>All revised runs</h2>'+table(['Browser or recording','Theme','Viewport','Passed'],all.map(r=>[
+                r.engine||'Motion', r.theme, r.width+' × '+r.height,r.checks.filter(c=>c.pass).length+' / '+r.checks.length]));
+    }
+}
+options('#engine',engines.map(e=>[e,e==='webkit'?'WebKit':'Chromium']),'chromium');
+$('nav').onclick=e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    mode=e.target.textContent;
+    document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b===e.target)));
+    render();
+};
+$('.controls').onchange=render;
+render();
+</script>
+</html>

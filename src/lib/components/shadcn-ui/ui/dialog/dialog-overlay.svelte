@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Dialog as DialogPrimitive } from "bits-ui";
 	import { fade } from "svelte/transition";
+	import { respectMotionPreference } from "$lib/motion";
 	import { cn } from "$lib/utils.js";
 
 	type $$Props = DialogPrimitive.OverlayProps;
@@ -14,7 +15,7 @@
 </script>
 
 <DialogPrimitive.Overlay
-	{transition}
+	transition={respectMotionPreference(transition)}
 	{transitionConfig}
 	class={cn("bg-black/80 fixed inset-0 z-50 backdrop-blur-sm", className)}
 	{...$$restProps}

@@ -3,7 +3,7 @@
 
     import { resume } from '$lib/data/ResumeData.js';
     import { Button } from '$components';
-    import Icon from '@iconify/svelte';
+    import Icon from '$lib/icons';
     import { siteConfig } from "$lib/config/site";
 </script>
 

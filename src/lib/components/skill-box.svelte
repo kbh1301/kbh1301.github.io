@@ -1,10 +1,16 @@
 <script lang="ts">
-    import Icon from '@iconify/svelte';
+    import Icon from '$lib/icons';
+    import { reveal } from '$lib/reveal';
 
-    export let skill;
+    export let skill: { name: string; icon: string };
+    export let index = 0;
 </script>
 
-<div class="group flex flex-col items-center w-32 h-30 border-2 border-muted-foreground/50 rounded-lg p-6 relative hover:-translate-y-1.5 hover:border-foreground/50 transition-all duration-200 cursor-default">
-    <Icon icon={skill.icon} class="text-secondary h-10 w-auto m-3 mb-5" />
-    <strong class="bg-background -mb-9 px-3 text-muted-foreground group-hover:text-foreground transition-colors duration-200">{skill.name}</strong>
+<div use:reveal={{ delay: index * 120, mobileDelay: (index % 3) * 120, offset: 35, scale: 0.92 }}>
+    <div class="flex flex-col items-center gap-3 rounded-xl border bg-card py-5 transition-colors hover:border-primary/50 sm:py-6">
+        <div class="grid size-10 place-items-center text-primary" aria-hidden="true">
+            <Icon icon={skill.icon} class="max-w-14 text-4xl" />
+        </div>
+        <strong class="text-sm font-semibold">{skill.name}</strong>
+    </div>
 </div>

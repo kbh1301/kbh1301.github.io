@@ -1,18 +1,11 @@
 <script lang="ts">
     import '$root/app.postcss';
+    import { formatInline } from '$lib/format-resume';
     import { resume } from '$lib/data/ResumeData.js';
     import { siteConfig } from "$lib/config/site";
 
     const toExternalUrl = (value: string) =>
         value.startsWith('http://') || value.startsWith('https://') ? value : `https://${value}`;
-
-    type InlineSegment = { text: string; bold: boolean };
-
-    const formatInline = (value: string): InlineSegment[] =>
-        value.split(/(\*\*[^*]+\*\*)/g).filter(Boolean).map((segment) => {
-            const bold = segment.startsWith('**') && segment.endsWith('**');
-            return { text: bold ? segment.slice(2, -2) : segment, bold };
-        });
 </script>
 
 <div class="resume-page max-w-[8.5in] mx-auto px-[0.6in] py-[0.5in] bg-white text-[#1a1a1a] text-[10pt] leading-[1.3] box-border">

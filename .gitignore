@@ -27,3 +27,6 @@ vite.config.ts.timestamp-*
 !/static/generated-pdf/khulvey_resume.pdf
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
+
+# Local visual QA builds, captures and reports
+/.qa-visual/

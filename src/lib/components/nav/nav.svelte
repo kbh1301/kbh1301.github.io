@@ -5,21 +5,21 @@
     import MobileNav from './mobile-nav.svelte';
 </script>
 
-<header class="supports-[backdrop-filter]:bg-background/80 sticky top-0 z-40 w-full border-b bg-background/95 shadow-2xl backdrop-blur">
-    <div class="flex w-full h-14 items-center px-3 md:px-8 lg:px-20 xl:px-40 2xl:px-60">
+<header class="supports-[backdrop-filter]:bg-background/80 sticky top-0 z-40 w-full border-b bg-background/95 shadow-sm backdrop-blur">
+    <div class="flex mx-auto w-full max-w-6xl h-16 items-center px-5 max-xs:h-[68px] max-xs:px-[8px] sm:px-8">
         <MainNav />
 		<MobileNav />
         <div class="flex flex-1 items-center justify-end">
-            <nav class="flex items-center space-x-3.5 mx-3 md:mx-10">
+            <nav class="flex items-center gap-3 max-xs:gap-[4px] md:ml-8">
                 <Button
                     href="{base}/generated-pdf/khulvey_resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="secondary"
                     size="default"
-                    class="kh-shadow-1"
+                    class="h-11 rounded-lg shadow-sm max-xs:h-auto max-xs:min-h-[44px] max-xs:px-[6px] max-xs:py-1"
                 >
-                    <p>Resume &rarr;</p>
+                    <span>Resume <span class="max-xs:hidden">&rarr;</span></span>
                 </Button>
                 <LightSwitch />
             </nav>

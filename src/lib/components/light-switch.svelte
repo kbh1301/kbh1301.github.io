@@ -1,10 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-    import Icon from "@iconify/svelte";
-	import { Popover, PopoverTrigger, PopoverContent, Button } from '$components';
-	import { cn } from '$lib/utils';
+	import Sun from 'lucide-svelte/icons/sun';
+	import Moon from 'lucide-svelte/icons/moon';
+	import Monitor from 'lucide-svelte/icons/monitor';
+	import { Popover, PopoverTrigger, PopoverContent } from '$components';
+
 
 	type Theme = 'light' | 'dark' | 'system';
+
+	const options = [
+		{ name: 'System', value: 'system', icon: Monitor },
+		{ name: 'Light', value: 'light', icon: Sun },
+		{ name: 'Dark', value: 'dark', icon: Moon }
+	] as const;
 
 	let theme: Theme = 'system';
 	/** Reflects current visual state for the trigger icon (sun vs moon). */
@@ -62,67 +70,24 @@
 </svelte:head>
 
 <Popover bind:open={popoverOpen}>
-	<PopoverTrigger>
-		<Button
-			variant="outline"
-			size="sm"
-			class="w-9 px-0 rounded-full"
-			aria-label="Theme"
-		>
-			{#if effectiveDark}
-                <Icon icon="lucide:moon" class="size-[1.125rem]" />
-			{:else}
-                <Icon icon="lucide:sun" class="size-[1.125rem]" />
-			{/if}
-		</Button>
+	<PopoverTrigger
+		class="relative grid size-11 max-xs:size-[44px] place-items-center rounded-full border bg-background transition-colors hover:bg-accent"
+		aria-label="Theme"
+	>
+		<Sun aria-hidden="true" class="absolute size-5 transition-all duration-300 {effectiveDark ? 'rotate-90 scale-50 opacity-0' : ''}" />
+		<Moon aria-hidden="true" class="absolute size-5 transition-all duration-300 {effectiveDark ? '' : '-rotate-90 scale-50 opacity-0'}" />
 	</PopoverTrigger>
-	<PopoverContent class="w-40 p-2" align="end">
-		<ul class="flex flex-col gap-0.5" role="listbox" aria-label="Theme options">
-			<li>
-				<button
-					type="button"
-					role="option"
-					aria-selected={theme === 'system'}
-					class={cn(
-						'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent',
-						theme === 'system' && 'bg-accent'
-					)}
-					on:click={() => selectTheme('system')}
-				>
-                    <Icon icon="lucide:monitor" class="size-4 shrink-0" />
-					System
-				</button>
-			</li>
-			<li>
-				<button
-					type="button"
-					role="option"
-					aria-selected={theme === 'light'}
-					class={cn(
-						'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent',
-						theme === 'light' && 'bg-accent'
-					)}
-					on:click={() => selectTheme('light')}
-				>
-                    <Icon icon="lucide:sun" class="size-4 shrink-0" />
-					Light
-				</button>
-			</li>
-			<li>
-				<button
-					type="button"
-					role="option"
-					aria-selected={theme === 'dark'}
-					class={cn(
-						'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent',
-						theme === 'dark' && 'bg-accent'
-					)}
-					on:click={() => selectTheme('dark')}
-				>
-					<Icon icon="lucide:moon" class="size-4 shrink-0" />
-					Dark
-				</button>
-			</li>
-		</ul>
+	<PopoverContent class="w-40 max-w-[calc(100vw-1rem)] p-2" align="end" role="dialog" aria-label="Theme options">
+		{#each options as option}
+			<button
+				type="button"
+				aria-pressed={theme === option.value}
+				class="flex min-h-11 w-full items-center gap-3 rounded-md px-3 text-sm hover:bg-accent aria-pressed:bg-accent aria-pressed:text-primary-emphasis"
+				on:click={() => selectTheme(option.value)}
+			>
+				<svelte:component this={option.icon} aria-hidden="true" class="size-4" />
+				{option.name}
+			</button>
+		{/each}
 	</PopoverContent>
 </Popover>

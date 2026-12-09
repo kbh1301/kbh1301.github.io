@@ -37,6 +37,9 @@ jobs:
           mkdir -p build/generated-pdf
           cp static/generated-pdf/khulvey_resume.pdf build/generated-pdf/
 
+      - name: Exclude resume previews from the public site
+        run: pnpm prepare:pages
+
       - name: Upload Artifacts
         uses: actions/upload-pages-artifact@v3
         with:
