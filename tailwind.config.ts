@@ -65,7 +65,7 @@ const config: Config = {
 			},
 			fontFamily: {
 				sans: [...fontFamily.sans],
-                inter: ['Inter', 'sans-serif']
+                inter: ['Inter', '"Inter Latin"', 'sans-serif']
 			}
 		}
 	},

@@ -7,6 +7,10 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#96CCFF" />
 		%sveltekit.head%
+		<script>
+			// Start decoding the inline font before the first text layout.
+			document.fonts.load('1em Inter');
+		</script>
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents">%sveltekit.body%</div>

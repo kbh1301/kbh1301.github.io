@@ -15,6 +15,24 @@
     export let allProjects: Project[] = [project];
     export let currentIndex: number = 0;
 
+    // Native lazy loading can fetch several screens ahead on a slow connection.
+    // Keep the first row discoverable in the HTML and load later rows on approach.
+    let nearViewport = false;
+    function observePreview(node: HTMLElement) {
+        if (currentIndex === 0) return;
+        if (!('IntersectionObserver' in window)) {
+            nearViewport = true;
+            return;
+        }
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) return;
+            nearViewport = true;
+            observer.disconnect();
+        }, { rootMargin: '360px 0px' });
+        observer.observe(node);
+        return { destroy: () => observer.disconnect() };
+    }
+
     let isDialogOpen: boolean | undefined = false;
     let displayedIndex = 0;
 
@@ -70,14 +88,19 @@
     <Dialog.Trigger
         class="group flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-card text-left text-card-foreground shadow-sm transition duration-200 hover:border-primary/50 hover:shadow-md motion-safe:hover:-translate-y-1"
     >
-        <span class="block aspect-[2/1] w-full overflow-hidden border-b bg-muted">
+        <picture use:observePreview class="block aspect-[2/1] w-full overflow-hidden border-b bg-muted">
+            <source
+                media={currentIndex === 1 ? '(min-width: 48rem), (scripting: none)' : '(scripting: none)'}
+                srcset={project.preview}
+            />
             <img
-                src={project.preview}
+                src={currentIndex === 0 || nearViewport ? project.preview : undefined}
                 alt=""
                 loading="lazy"
+                fetchpriority="low"
                 class="h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
             />
-        </span>
+        </picture>
         <span class="flex w-full flex-1 flex-col p-5 max-xs:p-3 sm:p-6">
             <span class="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span class="text-xl font-semibold tracking-tight lg:text-2xl">{project.title}</span>

@@ -10,6 +10,8 @@ export default defineConfig({
 	plugins: [
 		sveltekit({
 			adapter: adapter({ pages: 'build' }),
+			// Serve the prerendered page's styles with the HTML, including Inter.
+			inlineStyleThreshold: 80_000,
 			preprocess: vitePreprocess(),
 			version: { pollInterval: 0 },
 			prerender: {

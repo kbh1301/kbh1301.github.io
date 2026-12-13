@@ -4,6 +4,13 @@
 
 @font-face {
     font-family: 'Inter';
+    src: url('./lib/assets/inter-core.woff2?inline') format('woff2');
+    font-display: swap;
+}
+
+/* Keep the fallback out of the early document.fonts.load() request. */
+@font-face {
+    font-family: 'Inter Latin';
     src: url('/fonts/inter-latin.woff2') format('woff2');
     font-display: swap;
 }

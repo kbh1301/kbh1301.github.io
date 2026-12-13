@@ -68,8 +68,22 @@ export async function capture({ browser, url, dir, width, height, theme, baselin
         } else {
             check('Skills and social icons rendered locally', await page.locator('#about svg').count() === 6
                 && await page.locator('header a[title="GitHub"] svg, header a[title="LinkedIn"] svg').count() === 2);
+            if (width === 390) {
+                await page.waitForLoadState('networkidle');
+                const initial = [...requested].map(url => new URL(url).pathname);
+                check('Initial styles and font are inline',
+                    !initial.some(path => /\.(css|woff2)$/.test(path)));
+                check('Only the first mobile preview is requested before scrolling',
+                    initial.filter(path => path.endsWith('.webp')).length === 1);
+            }
+        }
+        // Bring deferred previews into range before the full-page screenshot.
+        for (const preview of await page.locator('#projects picture img').all()) {
+            await preview.scrollIntoViewIfNeeded();
+            await page.waitForFunction(img => img.naturalWidth > 0, await preview.elementHandle());
         }
         await page.evaluate(async () => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
             await document.fonts.ready;
             await Promise.all([...document.images].map(img => {
                 img.loading = 'eager';

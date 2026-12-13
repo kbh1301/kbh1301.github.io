@@ -103,6 +103,8 @@
             <img
                 class="hero-portrait relative aspect-square w-[68%] rounded-full bg-background object-cover p-1 sm:p-1.5"
                 src={portrait}
+                width="460"
+                height="460"
                 fetchpriority="high"
                 alt="Kyle Hulvey"
             />
@@ -227,7 +229,7 @@
 
 <!-- SEO -->
 <svelte:head>
-    <link rel="preload" href={asset('fonts/inter-latin.woff2')} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={portrait} as="image" fetchpriority="high" />
 	<title>Kyle Hulvey Portfolio - Full Stack Software Developer</title>
     <meta name="description" content={siteConfig.description} />
     <meta name="keywords" content={siteConfig.keywords} />
